@@ -1,0 +1,6 @@
+{
+  "name": "Kinoframe",
+  "description": "Editable video editor portfolio with a dynamic video gallery, client testimonials, contact form, and secure admin studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
