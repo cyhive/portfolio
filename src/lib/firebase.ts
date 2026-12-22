@@ -2,6 +2,9 @@ import { initializeApp } from 'firebase/app';
 import {
   getAuth,
   GoogleAuthProvider,
+  sendEmailVerification,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
 } from 'firebase/auth';
@@ -30,6 +33,7 @@ import {
 } from '../data/defaults';
 import {
   BLUEPRINT_LIMITS,
+  BOOTSTRAPPED_ADMIN_EMAIL,
   EMAIL_REGEX,
   isSafeMediaUrl,
   sanitizeIdSegment,
@@ -44,7 +48,7 @@ import {
   type VideoProject,
 } from '../types/portfolio';
 
-const app = initializeApp(firebaseConfig);
+export const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
@@ -138,6 +142,62 @@ export function clampMediaUrl(val: string): string {
 
 export async function signInWithGoogle() {
   return signInWithPopup(auth, googleProvider);
+}
+
+// ---------------- Username / password admin login ----------------
+
+/**
+ * The single admin login. The username maps to the owner's Firebase account email
+ * (Firebase Authentication → Email/Password). Password resets only go to this email.
+ */
+export const ADMIN_USERNAMES: Record<string, string> = {
+  admin: BOOTSTRAPPED_ADMIN_EMAIL,
+};
+
+export function usernameToEmail(identifier: string): string {
+  const email = ADMIN_USERNAMES[identifier.trim().toLowerCase()];
+  if (!email) throw new Error('Wrong username or password.');
+  return email;
+}
+
+function friendlyAuthError(err: unknown): Error {
+  const code = (err as { code?: string })?.code || '';
+  const map: Record<string, string> = {
+    'auth/invalid-credential': 'Wrong username or password.',
+    'auth/wrong-password': 'Wrong username or password.',
+    'auth/user-not-found': 'Wrong username or password.',
+    'auth/invalid-email': 'That email address is not valid.',
+    'auth/too-many-requests': 'Too many attempts. Wait a few minutes or reset your password.',
+    'auth/email-already-in-use': 'An account already exists for this admin. Sign in, or use “Forgot password”.',
+    'auth/weak-password': 'Password must be at least 8 characters.',
+    'auth/operation-not-allowed': 'Email/password sign-in is not enabled. Turn it on in Firebase Console → Authentication → Sign-in method.',
+    'auth/network-request-failed': 'Network error. Check your connection.',
+  };
+  return new Error(map[code] || (err instanceof Error ? err.message : 'Sign-in failed.'));
+}
+
+export async function signInWithPassword(identifier: string, password: string) {
+  const email = usernameToEmail(identifier);
+  try {
+    const cred = await signInWithEmailAndPassword(auth, email, password);
+    await cred.user.reload();
+    await cred.user.getIdToken(true); // pick up a fresh email_verified claim
+    return cred.user;
+  } catch (err) {
+    throw friendlyAuthError(err);
+  }
+}
+
+export async function sendAdminPasswordReset(identifier: string) {
+  try {
+    await sendPasswordResetEmail(auth, usernameToEmail(identifier));
+  } catch (err) {
+    throw friendlyAuthError(err);
+  }
+}
+
+export async function resendVerificationEmail() {
+  if (auth.currentUser) await sendEmailVerification(auth.currentUser);
 }
 
 export async function signOutUser() {

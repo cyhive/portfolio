@@ -31,8 +31,7 @@ service cloud.firestore {
 
     function isAdmin() {
       return isVerified() && (
-        request.auth.token.email == 'mailtoashik2012@gmail.com' ||
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        request.auth.token.email == 'mailtoashik2012@gmail.com'
       );
     }
 
@@ -346,6 +345,55 @@ service cloud.firestore {
         incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName']) &&
         isAdmin();
       allow delete: if isValidId(adminUid) && isAdmin();
+    }
+
+    // 7. Site builder: global settings (theme, menu, footer). Public read, admin write.
+    function isValidBuilderDoc(data) {
+      return data.keys().hasAll(['data', 'updatedAt', 'updatedBy']) &&
+        data.keys().hasOnly(['data', 'updatedAt', 'updatedBy']) &&
+        data.data is string && data.data.size() >= 2 && data.data.size() <= 900000 &&
+        data.updatedAt == request.time &&
+        data.updatedBy == request.auth.uid;
+    }
+
+    match /builder/{docId} {
+      allow get: if docId == 'settings';
+      allow list: if false;
+      allow create, update: if docId == 'settings' && isAdmin() && isValidBuilderDoc(incoming());
+      allow delete: if false;
+    }
+
+    // 8. Site builder pages (layout + content as JSON). Public read, admin write.
+    match /pages/{pageId} {
+      allow get, list: if true;
+      allow create, update: if isValidId(pageId) && isAdmin() &&
+        incoming().keys().hasAll(['data', 'order', 'updatedAt', 'updatedBy']) &&
+        incoming().keys().hasOnly(['data', 'order', 'updatedAt', 'updatedBy']) &&
+        incoming().data is string && incoming().data.size() >= 2 && incoming().data.size() <= 900000 &&
+        incoming().order is int && incoming().order >= 0 && incoming().order <= 999 &&
+        incoming().updatedAt == request.time &&
+        incoming().updatedBy == request.auth.uid;
+      allow delete: if isValidId(pageId) && isAdmin();
+    }
+
+    // 9. Media library. Single items are public (pages display them); listing & writing is admin-only.
+    match /media/{mediaId} {
+      allow get: if isValidId(mediaId);
+      allow list: if isAdmin();
+      allow create: if isValidId(mediaId) && isAdmin() &&
+        incoming().keys().hasAll(['name', 'kind', 'url', 'data', 'mime', 'size', 'createdAt']) &&
+        incoming().keys().hasOnly(['name', 'kind', 'url', 'data', 'mime', 'size', 'createdAt']) &&
+        incoming().name is string && incoming().name.size() <= 200 &&
+        incoming().kind in ['image', 'video', 'file'] &&
+        incoming().url is string && incoming().url.size() <= 2000 &&
+        (incoming().url == '' || incoming().url.matches('^https://.*')) &&
+        incoming().data is string && incoming().data.size() <= 1000000 &&
+        (incoming().data == '' || incoming().data.matches('^data:image/.*')) &&
+        incoming().mime is string && incoming().mime.size() <= 100 &&
+        incoming().size is int &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(mediaId) && isAdmin();
     }
   }
 }

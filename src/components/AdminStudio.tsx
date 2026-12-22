@@ -62,6 +62,7 @@ interface AdminStudioProps {
   hasRemoteData: boolean;
   onRefresh: () => Promise<void>;
   onBackToSite: () => void;
+  backLabel?: string;
 }
 
 type AdminTab =
@@ -136,8 +137,9 @@ export function AdminStudio({
   hasRemoteData,
   onRefresh,
   onBackToSite,
+  backLabel = 'Live Site',
 }: AdminStudioProps) {
-  const [activeTab, setActiveTab] = useState<AdminTab>('site');
+  const [activeTab, setActiveTab] = useState<AdminTab>('videos');
   const [notice, setNotice] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -194,7 +196,7 @@ export function AdminStudio({
         })
         .catch((err) => showNotice('err', err instanceof Error ? err.message : 'Failed to load inquiries'));
     }
-    if (activeTab === 'access' && !adminsLoaded) {
+    if (false && activeTab === 'access' && !adminsLoaded) {
       fetchAdmins()
         .then((rows) => {
           setAdmins(rows);
@@ -529,12 +531,11 @@ export function AdminStudio({
   const newInquiryCount = inquiries.filter((row) => row.status === 'new').length;
 
   const tabs: { id: AdminTab; label: string; icon: typeof LayoutTemplate; count?: number }[] = [
-    { id: 'site', label: 'Site & Hero', icon: LayoutTemplate },
     { id: 'videos', label: 'Videos', icon: Film, count: videos.length },
     { id: 'services', label: 'Services', icon: Wrench, count: services.length },
     { id: 'testimonials', label: 'Testimonials', icon: MessageSquareQuote, count: testimonials.length },
     { id: 'inquiries', label: 'Inquiries', icon: Inbox, count: inquiriesLoaded ? newInquiryCount : undefined },
-    { id: 'access', label: 'Access & Data', icon: ShieldCheck },
+    { id: 'access', label: 'Account & Data', icon: ShieldCheck },
   ];
 
   return (
@@ -548,7 +549,7 @@ export function AdminStudio({
             className="inline-flex items-center gap-2 text-xs font-medium text-[#A1A1AA] hover:text-[#F4F4F5] whitespace-nowrap shrink-0 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
-            Live Site
+            {backLabel}
           </button>
           <span className="text-[#27272A]" aria-hidden="true">|</span>
           <h1
@@ -1811,7 +1812,7 @@ export function AdminStudio({
                   Access & Starter Data
                 </h2>
                 <p className="text-xs text-[#A1A1AA] mt-1">
-                  Manage who can edit this portfolio and publish starter sample records when needed.
+                  Your admin account and starter sample records.
                 </p>
               </div>
 
@@ -1834,90 +1835,11 @@ export function AdminStudio({
                 </button>
               </div>
 
-              <form
-                onSubmit={handleAddAdmin}
-                className="border border-[#27272A] bg-[#111114] p-6 space-y-4"
-              >
-                <h3 className="text-sm font-semibold">Add an Additional Admin</h3>
-                <p className="text-xs text-[#A1A1AA]">
-                  Your signed-in owner UID: <span className="font-mono text-[#D4D4D8]">{user.uid}</span>
+              <div className="border border-[#27272A] bg-[#111114] p-6 space-y-2">
+                <h3 className="text-sm font-semibold">Admin access</h3>
+                <p className="text-xs text-[#A1A1AA] leading-relaxed max-w-2xl">
+                  This site has a single admin account: username <span className="font-mono text-[#D4D4D8]">admin</span> ({user.email}). No other account can open the editor. Change the password any time with “Forgot password?” on the sign-in page — the link only goes to this email.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div>
-                    <label className={labelCls}>Firebase User UID *</label>
-                    <input
-                      required
-                      className={inputCls}
-                      value={newAdminUid}
-                      onChange={(e) => setNewAdminUid(e.target.value)}
-                      placeholder="abc123UID..."
-                    />
-                  </div>
-                  <div>
-                    <label className={labelCls}>Email *</label>
-                    <input
-                      required
-                      type="email"
-                      className={inputCls}
-                      value={newAdminEmail}
-                      onChange={(e) => setNewAdminEmail(e.target.value)}
-                      placeholder="editor@studio.com"
-                    />
-                  </div>
-                  <div>
-                    <label className={labelCls}>Display Name *</label>
-                    <input
-                      required
-                      className={inputCls}
-                      value={newAdminName}
-                      onChange={(e) => setNewAdminName(e.target.value)}
-                      placeholder="Studio Assistant"
-                    />
-                  </div>
-                </div>
-                <button
-                  type="submit"
-                  disabled={busy}
-                  className="border border-[#27272A] px-5 py-2.5 text-xs font-semibold text-[#F4F4F5] hover:border-[#F2B705] hover:text-[#F2B705] cursor-pointer"
-                >
-                  Grant Admin Access
-                </button>
-              </form>
-
-              <div className="divide-y divide-[#27272A] border border-[#27272A] bg-[#111114]">
-                <div className="p-4 flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-sm font-semibold text-[#F4F4F5]">
-                      Primary Owner (Bootstrapped)
-                    </p>
-                    <p className="text-xs text-[#A1A1AA]">
-                      mailtoashik2012@gmail.com
-                    </p>
-                  </div>
-                  <span className="text-xs text-[#F2B705]">Permanent</span>
-                </div>
-                {admins.map((a) => (
-                  <div
-                    key={a.id}
-                    className="p-4 flex items-center justify-between gap-4"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[#F4F4F5] truncate">
-                        {a.displayName}
-                      </p>
-                      <p className="text-xs text-[#A1A1AA] truncate">
-                        {a.email} · <span className="font-mono">{a.id}</span>
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveAdmin(a.id)}
-                      className="border border-[#27272A] px-3 py-1.5 text-xs text-rose-400 hover:border-rose-500/40 cursor-pointer"
-                    >
-                      Remove
-                    </button>
-                  </div>
-                ))}
               </div>
             </div>
           )}

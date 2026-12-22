@@ -5,39 +5,143 @@
       "description": "Editable global portfolio content including brand identity, hero copy, showreel, biography, key stats, social links, and contact details.",
       "type": "object",
       "properties": {
-        "brandName": { "type": "string", "minLength": 1, "maxLength": 60 },
-        "editorName": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "heroKicker": { "type": "string", "maxLength": 120 },
-        "heroHeadline": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "heroLead": { "type": "string", "maxLength": 400 },
-        "heroImageUrl": { "type": "string", "maxLength": 500 },
-        "showreelUrl": { "type": "string", "maxLength": 500 },
-        "showreelDuration": { "type": "string", "maxLength": 20 },
-        "showreelCaption": { "type": "string", "maxLength": 160 },
-        "aboutHeading": { "type": "string", "maxLength": 140 },
-        "aboutBio": { "type": "string", "maxLength": 1200 },
-        "availabilityLabel": { "type": "string", "maxLength": 80 },
-        "location": { "type": "string", "maxLength": 100 },
-        "contactEmail": { "type": "string", "format": "email", "maxLength": 160, "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
-        "instagramUrl": { "type": "string", "maxLength": 300 },
-        "vimeoUrl": { "type": "string", "maxLength": 300 },
-        "youtubeUrl": { "type": "string", "maxLength": 300 },
-        "linkedinUrl": { "type": "string", "maxLength": 300 },
-        "stat1Value": { "type": "string", "maxLength": 24 },
-        "stat1Label": { "type": "string", "maxLength": 60 },
-        "stat1Context": { "type": "string", "maxLength": 80 },
-        "stat2Value": { "type": "string", "maxLength": 24 },
-        "stat2Label": { "type": "string", "maxLength": 60 },
-        "stat2Context": { "type": "string", "maxLength": 80 },
-        "stat3Value": { "type": "string", "maxLength": 24 },
-        "stat3Label": { "type": "string", "maxLength": 60 },
-        "stat3Context": { "type": "string", "maxLength": 80 },
-        "stat4Value": { "type": "string", "maxLength": 24 },
-        "stat4Label": { "type": "string", "maxLength": 60 },
-        "stat4Context": { "type": "string", "maxLength": 80 },
-        "footerNote": { "type": "string", "maxLength": 200 },
-        "updatedAt": { "type": "string", "format": "date-time" },
-        "updatedBy": { "type": "string", "maxLength": 128 }
+        "brandName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "editorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "heroKicker": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "heroHeadline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "heroLead": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "heroImageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "showreelUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "showreelDuration": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "showreelCaption": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "aboutHeading": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "aboutBio": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "availabilityLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "contactEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "vimeoUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "youtubeUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "stat1Value": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "stat1Label": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "stat1Context": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "stat2Value": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "stat2Label": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "stat2Context": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "stat3Value": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "stat3Label": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "stat3Context": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "stat4Value": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "stat4Label": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "stat4Context": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "footerNote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        }
       },
       "required": [
         "brandName",
@@ -80,21 +184,77 @@
       "description": "A film or video editing project displayed in the dynamic filterable gallery and lightbox player.",
       "type": "object",
       "properties": {
-        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "client": { "type": "string", "minLength": 1, "maxLength": 100 },
-        "category": { "type": "string", "enum": ["Commercial", "Music Video", "Documentary", "Fashion", "Brand Film"] },
-        "year": { "type": "string", "minLength": 4, "maxLength": 10 },
-        "duration": { "type": "string", "minLength": 1, "maxLength": 20 },
-        "role": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "summary": { "type": "string", "minLength": 1, "maxLength": 600 },
-        "outcome": { "type": "string", "maxLength": 240 },
-        "videoUrl": { "type": "string", "maxLength": 500 },
-        "thumbnailUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
-        "tools": { "type": "string", "maxLength": 160 },
-        "featured": { "type": "boolean" },
-        "order": { "type": "integer" },
-        "createdAt": { "type": "string", "format": "date-time" },
-        "updatedAt": { "type": "string", "format": "date-time" }
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "client": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Commercial",
+            "Music Video",
+            "Documentary",
+            "Fashion",
+            "Brand Film"
+          ]
+        },
+        "year": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 10
+        },
+        "duration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "outcome": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "tools": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
       },
       "required": [
         "title",
@@ -119,14 +279,42 @@
       "description": "An editing or post-production service offering managed by the admin.",
       "type": "object",
       "properties": {
-        "number": { "type": "string", "minLength": 1, "maxLength": 8 },
-        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
-        "description": { "type": "string", "minLength": 1, "maxLength": 400 },
-        "deliverables": { "type": "string", "minLength": 1, "maxLength": 240 },
-        "turnaround": { "type": "string", "minLength": 1, "maxLength": 60 },
-        "order": { "type": "integer" },
-        "createdAt": { "type": "string", "format": "date-time" },
-        "updatedAt": { "type": "string", "format": "date-time" }
+        "number": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "deliverables": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "turnaround": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "order": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
       },
       "required": [
         "number",
@@ -144,16 +332,47 @@
       "description": "Attributable client review displayed in the portfolio testimonials section.",
       "type": "object",
       "properties": {
-        "quote": { "type": "string", "minLength": 1, "maxLength": 700 },
-        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
-        "authorRole": { "type": "string", "minLength": 1, "maxLength": 100 },
-        "company": { "type": "string", "minLength": 1, "maxLength": 100 },
-        "projectTitle": { "type": "string", "maxLength": 120 },
-        "rating": { "type": "integer" },
-        "featured": { "type": "boolean" },
-        "order": { "type": "integer" },
-        "createdAt": { "type": "string", "format": "date-time" },
-        "updatedAt": { "type": "string", "format": "date-time" }
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 700
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "authorRole": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "company": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "projectTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
       },
       "required": [
         "quote",
@@ -173,16 +392,63 @@
       "description": "Private project inquiry submitted by a visitor through the contact form. Readable only by admins.",
       "type": "object",
       "properties": {
-        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160, "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
-        "company": { "type": "string", "maxLength": 120 },
-        "projectType": { "type": "string", "enum": ["Commercial", "Music Video", "Documentary", "Fashion", "Brand Film", "Retainer", "Other"] },
-        "budgetRange": { "type": "string", "maxLength": 80 },
-        "timeline": { "type": "string", "maxLength": 100 },
-        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
-        "status": { "type": "string", "enum": ["new", "replied", "archived"] },
-        "createdAt": { "type": "string", "format": "date-time" },
-        "updatedAt": { "type": "string", "format": "date-time" }
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "company": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "projectType": {
+          "type": "string",
+          "enum": [
+            "Commercial",
+            "Music Video",
+            "Documentary",
+            "Fashion",
+            "Brand Film",
+            "Retainer",
+            "Other"
+          ]
+        },
+        "budgetRange": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "timeline": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "new",
+            "replied",
+            "archived"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
       },
       "required": [
         "name",
@@ -202,37 +468,183 @@
       "description": "Authorized admin account entry used for role-based access control.",
       "type": "object",
       "properties": {
-        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160, "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
-        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
-        "addedAt": { "type": "string", "format": "date-time" }
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
       },
-      "required": ["email", "displayName", "addedAt"]
+      "required": [
+        "email",
+        "displayName",
+        "addedAt"
+      ]
+    },
+    "BuilderSettings": {
+      "title": "Site Builder Settings",
+      "description": "Global theme, menu, footer and brand settings for the drag-and-drop site builder, stored as JSON.",
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "string",
+          "maxLength": 900000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "data",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "BuilderPage": {
+      "title": "Site Builder Page",
+      "description": "One page of the public site (title, address, SEO and its ordered sections), stored as JSON.",
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "string",
+          "maxLength": 900000
+        },
+        "order": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "data",
+        "order",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "MediaAsset": {
+      "title": "Media Asset",
+      "description": "Uploaded image or video. Either a Firebase Storage URL or an optimised inline image (data URL).",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "image",
+            "video",
+            "file"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "data": {
+          "type": "string",
+          "maxLength": 1000000
+        },
+        "mime": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "size": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "url",
+        "data",
+        "mime",
+        "size",
+        "createdAt"
+      ]
     }
   },
   "firestore": {
     "/site/{docId}": {
-      "schema": { "$ref": "#/entities/SiteProfile" },
+      "schema": {
+        "$ref": "#/entities/SiteProfile"
+      },
       "description": "Global editable portfolio settings (document ID: profile)."
     },
     "/videos/{videoId}": {
-      "schema": { "$ref": "#/entities/VideoProject" },
+      "schema": {
+        "$ref": "#/entities/VideoProject"
+      },
       "description": "Publicly readable video gallery entries managed by admins."
     },
     "/services/{serviceId}": {
-      "schema": { "$ref": "#/entities/ServiceItem" },
+      "schema": {
+        "$ref": "#/entities/ServiceItem"
+      },
       "description": "Publicly readable post-production services managed by admins."
     },
     "/testimonials/{testimonialId}": {
-      "schema": { "$ref": "#/entities/Testimonial" },
+      "schema": {
+        "$ref": "#/entities/Testimonial"
+      },
       "description": "Publicly readable client testimonials managed by admins."
     },
     "/inquiries/{inquiryId}": {
-      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "schema": {
+        "$ref": "#/entities/ContactInquiry"
+      },
       "description": "Publicly creatable contact form submissions; strictly restricted to admins for read, update, and delete."
     },
     "/admins/{adminUid}": {
-      "schema": { "$ref": "#/entities/AdminMember" },
+      "schema": {
+        "$ref": "#/entities/AdminMember"
+      },
       "description": "Allowlisted admin UIDs managed exclusively by verified admins."
+    },
+    "/builder/{docId}": {
+      "schema": {
+        "$ref": "#/entities/BuilderSettings"
+      },
+      "description": "Site builder settings (document ID: settings). Public read, admin write."
+    },
+    "/pages/{pageId}": {
+      "schema": {
+        "$ref": "#/entities/BuilderPage"
+      },
+      "description": "Site builder pages. Public read, admin write."
+    },
+    "/media/{mediaId}": {
+      "schema": {
+        "$ref": "#/entities/MediaAsset"
+      },
+      "description": "Media library. Public get, admin list/write."
     }
   }
 }
