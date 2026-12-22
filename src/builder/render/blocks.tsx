@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowUpRight, CheckCircle2, Play, Send, Star } from 'lucide-react';
 import { submitContactInquiry } from '../../lib/firebase';
+import { emailInquiry } from '../notify';
 import {
   BLUEPRINT_LIMITS,
   EMAIL_REGEX,
@@ -602,9 +603,20 @@ export function ContactBlock({ block, ed }: BlockViewProps) {
     if (!EMAIL_REGEX.test(form.email.trim())) return setError('Please enter a valid email address.');
     if (form.message.trim().length < BLUEPRINT_LIMITS.messageMin) return setError('Please share a brief note about your project.');
     setBusy(true);
+    const clean = { ...form, name: form.name.trim(), email: form.email.trim(), company: form.company.trim(), timeline: form.timeline.trim(), message: form.message.trim() };
+    const notifyTo = settings.contact?.notifyEmail?.trim();
     try {
-      await submitContactInquiry({ ...form, name: form.name.trim(), email: form.email.trim(), company: form.company.trim(), timeline: form.timeline.trim(), message: form.message.trim() });
-      setSentTo(form.name.trim());
+      // Save to the admin Inbox and email the admin in parallel; succeed if either works.
+      const results = await Promise.allSettled([
+        submitContactInquiry(clean),
+        notifyTo ? emailInquiry(notifyTo, settings.brandName, clean) : Promise.reject(new Error('no email')),
+      ]);
+      if (results.every((r) => r.status === 'rejected')) {
+        const first = results[0] as PromiseRejectedResult;
+        throw first.reason;
+      }
+      results.forEach((r) => r.status === 'rejected' && (r.reason as Error)?.message !== 'no email' && console.warn('Contact delivery issue:', r.reason));
+      setSentTo(clean.name);
       setForm((f) => ({ ...f, name: '', email: '', company: '', message: '' }));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not send right now. Please email directly.');

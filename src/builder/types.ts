@@ -173,6 +173,10 @@ export interface SiteSettings {
     ctaLabel: string;
     ctaLink: string;
   };
+  /** Where contact-form messages are emailed (optional; they are always saved to the Inbox too). */
+  contact?: {
+    notifyEmail: string;
+  };
   footer: {
     show: boolean;
     text: string;

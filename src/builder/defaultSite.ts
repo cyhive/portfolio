@@ -63,6 +63,7 @@ export function buildDefaultSite(profile: SiteProfile = DEFAULT_SITE_PROFILE): S
       ctaLabel: 'Book a Cut',
       ctaLink: '#contact',
     },
+    contact: { notifyEmail: profile.contactEmail },
     footer: {
       show: true,
       text: profile.footerNote,

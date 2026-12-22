@@ -33,7 +33,8 @@ import { THEME_PRESETS } from '../defaultSite';
 import { BLOCK_MAP, BLOCKS, type BlockDef } from '../registry';
 import type { Block, BlockType, Page, SiteSettings, Theme } from '../types';
 import { FontInput, ListEditor, LinkInput, TextInput } from './fields';
-import { MediaInput } from './media';
+import { MediaInput, useServices } from './media';
+import { emailInquiry, isValidNotifyTarget } from '../notify';
 import { ColorInput, Section, Segmented, Slider, Toggle, ui } from './ui';
 import { uid } from '../utils';
 
@@ -454,6 +455,14 @@ export function DesignPanel({ settings, onChange }: { settings: SiteSettings; on
           <LinkInput label="Highlighted button link" value={settings.nav.ctaLink} onChange={(v) => setNav({ ctaLink: v }, 'ctaL')} />
         </Section>
 
+        <Section title="Contact form emails">
+          <ContactEmailSettings
+            value={settings.contact?.notifyEmail || ''}
+            siteName={settings.brandName}
+            onChange={(v) => onChange((s) => ({ ...s, contact: { ...s.contact, notifyEmail: v } }), 'notifyEmail')}
+          />
+        </Section>
+
         <Section title="Footer & social links" defaultOpen={false}>
           <Toggle label="Show footer" checked={settings.footer.show} onChange={(v) => setFooter({ show: v })} />
           <TextInput label="Footer text" multiline value={settings.footer.text} onChange={(v) => setFooter({ text: v }, 'text')} />
@@ -480,3 +489,43 @@ export function DesignPanel({ settings, onChange }: { settings: SiteSettings; on
   );
 }
 
+
+function ContactEmailSettings({ value, siteName, onChange }: { value: string; siteName: string; onChange: (v: string) => void }) {
+  const { notify } = useServices();
+  const [testing, setTesting] = useState(false);
+  const valid = !value.trim() || isValidNotifyTarget(value);
+  return (
+    <div className="space-y-2.5">
+      <TextInput label="Send enquiries to this email" value={value} placeholder="you@example.com" onChange={(v) => onChange(v.trim())} />
+      {!valid && <p className="text-[11px] text-rose-300">That doesn’t look like a valid email address.</p>}
+      <p className="text-[11px] text-zinc-500 leading-relaxed">
+        Every message from the contact form is emailed here and also saved in <b className="text-zinc-300">Content &amp; Inbox</b>. Leave empty to only use the Inbox. Press <b className="text-zinc-300">Publish</b> after changing it.
+      </p>
+      <button
+        type="button"
+        disabled={testing || !value.trim() || !valid}
+        className={`${ui.btn} ${ui.btnOutline} w-full`}
+        onClick={async () => {
+          setTesting(true);
+          try {
+            await emailInquiry(value, siteName, {
+              name: 'Test message',
+              email: 'test@example.com',
+              message: 'This is a test from your site editor. If you can read this, contact-form emails are working.',
+            });
+            notify('Test sent. Check the inbox (and spam). The first time, click “Activate Form” in the email from FormSubmit.');
+          } catch (e) {
+            notify(e instanceof Error ? e.message : 'Could not send the test email.', 'err');
+          } finally {
+            setTesting(false);
+          }
+        }}
+      >
+        {testing ? 'Sending…' : 'Send test email'}
+      </button>
+      <p className="text-[10.5px] text-zinc-500 leading-relaxed">
+        First time with a new address: FormSubmit sends an “Activate Form” email to it. Click it once; after that every enquiry arrives normally.
+      </p>
+    </div>
+  );
+}
